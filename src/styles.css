@@ -1,1 +1,88 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== VARIABLES Y ESTILOS BASE ===== */
+:root {
+    --primary-blue: #4A90E2;
+    --secondary-blue: #357ABD;
+    --light-blue: #7BB3F0;
+    --cyan: #5DADE2;
+    --teal: #48C9B0;
+    --gradient-blue: linear-gradient(90deg, #1976d2, #42a5f5);
+    --gradient-cyan: linear-gradient(135deg, #48C9B0, #5DADE2);
+}
+
+body {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== ANIMACIONES GLOBALES ===== */
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ===== CLASES REUTILIZABLES ===== */
+.fade-in { animation: fadeIn 0.8s ease-in; }
+.floating { animation: float 6s ease-in-out infinite; }
+
+/* ===== PARTÍCULAS DE FONDO ===== */
+.particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+.particle {
+    position: absolute;
+    background: var(--cyan);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: particleFloat 20s infinite linear;
+}
+
+.main-content {
+    margin-top: 100px;
+    padding: 40px 0;
+}
+
+
+ /* FOOTER */
+
+html, body {
+    height: 100%;
+    margin: 0;
+  }
+  
+  app-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Este es el contenedor que empuja el footer hacia abajo */
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
